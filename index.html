@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script>
 // versione di questo file e della parte nativa (APPN si alza solo quando cambia il codice Java)
-var APPV = '2.2.7', APPN = 10;
+var APPV = '2.2.8', APPN = 10;
 // aggiornamenti in app: se è stata scaricata una versione più nuova e compatibile, parte quella al posto di questa
 (function(){
   if(window.__LIVE) return;
@@ -401,7 +401,8 @@ body.preintro #board .cell,body.preintro #hub{opacity:0}
 .wzOpt b{display:block;font-size:22px}
 .wzOpt{position:relative}
 .wzOpt .wzInfo{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:18px;color:#fff}
-.wzExtra{display:flex;gap:10px}
+.wzExtra{display:flex;flex-wrap:wrap;gap:10px}
+.wzExtra .wzOpt.wide{flex-basis:100%}
 .wzExtra .wzOpt{flex:1;text-align:center;font-weight:700;font-size:17px;padding:14px 8px}
 .rulesBody{text-align:left;max-height:58vh;overflow-y:auto;margin:6px 0 14px;line-height:1.45;color:rgba(255,255,255,.85);font-size:15px}
 .rulesBody h3{margin:14px 0 4px;font-size:15px;color:var(--gold)}
@@ -1232,6 +1233,49 @@ body.full.netv #hub::before{display:none}
 .th-forgia .sec h3{text-transform:uppercase;letter-spacing:.04em}
 :is(.th-selva,.th-gen) :is(.btn,.cqTabs button,.strip span,.ppF,.ppName,.ppCmd,.ppFull,.cbTN,.wzExtra .wzOpt){letter-spacing:.05em}
 .th-selva :is(.wz h1,.dlg h1,.ovHead h2,.wzOpt b){letter-spacing:.01em}
+/* qualità degli effetti bassa (QUAL): niente sfocature dello sfondo, che il telefono ricalcola a ogni fotogramma;
+   nel Classico fondi più coprenti al loro posto (i temi hanno già fondi propri); fermi gli sfondi e gli aloni che si
+   muovono da soli; niente ombre sulle linee animate */
+body.q-basso :is(.tkmBack,.cqPop,.wzOpt,.dlgCard){-webkit-backdrop-filter:none;backdrop-filter:none}
+body.q-basso:not(.th-forgia,.th-selva,.th-gen) .tkmBack{background:rgba(10,9,14,.9)}
+body.q-basso:not(.th-forgia,.th-selva,.th-gen) .cqPop{background:rgba(14,13,19,.93)}
+body.q-basso:not(.th-forgia,.th-selva,.th-gen) .wzOpt:not(:active){background:rgba(24,20,28,.78)}
+body.q-basso:not(.th-forgia,.th-selva,.th-gen) .dlgCard{background:rgba(18,16,24,.9)}
+body.q-basso .wzBg i,body.q-basso .halo,body.q-basso .tkm.open .fgRays{animation:none}
+body.q-basso .tkm.loading .halo{animation:breathe 1.4s ease-in-out infinite}
+body.q-basso #dragLine line,body.q-basso #dragLine circle{filter:none}
+/* Cerca carte */
+.csHint{font-size:13px;color:var(--muted);margin:8px 2px 14px;line-height:1.4}
+.csHint b{color:var(--text);font-weight:600}
+.csList{display:flex;flex-direction:column;gap:8px}
+.csItem{display:flex;gap:12px;align-items:center;width:100%;padding:8px;border-radius:12px;background:var(--surface);color:inherit;text-align:left}
+.csItem:active{background:var(--surface2)}
+.csItem img,.csItem .noimg{width:50px;aspect-ratio:488/680;border-radius:4px;object-fit:cover;flex:none;background:var(--surface2)}
+.csItem div{min-width:0;flex:1}
+.csItem .n{font-weight:700;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.csItem .n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csItem .n em{font-style:normal;flex:none;font-size:14px}
+.csItem .e,.csItem .ty{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.csMore{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+.ms{display:inline-grid;place-items:center;min-width:1.3em;height:1.3em;padding:0 .22em;border-radius:99px;background:#CBC5BC;color:#1A1A1A;font:700 .7em/1 system-ui,sans-serif;font-style:normal;vertical-align:.12em;margin:0 1px}
+.ms.mW{background:#F8F1D4}.ms.mU{background:#A9D3F2}.ms.mB{background:#B8ADAA}.ms.mR{background:#F3A98A}.ms.mG{background:#9DD1A8}
+.cdImg{display:block;width:min(74vw,320px);aspect-ratio:488/680;margin:0 auto 12px;border-radius:4.75%/3.5%;background:var(--surface);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.cdLang{display:flex;justify-content:center;gap:8px;margin-bottom:6px}
+.cdLang .chip{padding:7px 14px;font-size:14px}
+.cdLang .chip.sel{background:var(--gold);color:var(--gold-ink)}
+.cdSec{margin-top:18px}
+.cdSec h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold)}
+.cdFace+.cdFace{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.cdFace .hd{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:16px}
+.cdFace .ty{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.cdText{white-space:pre-line;line-height:1.45;font-size:15px}
+.cdText .pt{display:block;text-align:right;font-weight:700;margin-top:4px}
+.cdNote{font-size:13px;color:var(--muted);line-height:1.4}
+.cdLeg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.cdLeg span{display:flex;justify-content:space-between;gap:6px;padding:7px 10px;border-radius:8px;background:var(--surface);font-size:13px}
+.cdLeg b{font-weight:600}.cdLeg .legal b{color:var(--ok)}.cdLeg .not_legal b{color:var(--muted)}.cdLeg .banned b{color:var(--danger)}.cdLeg .restricted b{color:var(--gold)}
+.cdRul p{margin:0 0 12px;line-height:1.45;font-size:14px}
+.cdRul small{display:block;color:var(--muted);font-size:12px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -1353,6 +1397,28 @@ body.full.netv #hub::before{display:none}
   </div>
 </section>
 
+<!-- Carte: ricerca -->
+<section class="ov" id="ov-cards">
+  <div class="ovHead">
+    <button class="back" data-back aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2>Cerca carte</h2>
+  </div>
+  <div class="ovBody">
+    <input class="txt" id="csInput" type="search" placeholder="Nome in italiano o in inglese" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="csHint" id="csHint">Basta una parte del nome, in italiano o in inglese. Funziona anche la sintassi di Scryfall, ad esempio <b>t:dragon c:r</b>.</p>
+    <div class="csList" id="csList"></div>
+  </div>
+</section>
+
+<!-- Carte: dettaglio con rulings -->
+<section class="ov" id="ov-card">
+  <div class="ovHead">
+    <button class="back" data-back aria-label="Indietro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h2 id="cdTitle">Carta</h2>
+  </div>
+  <div class="ovBody" id="cdBody"></div>
+</section>
+
 <!-- Registro -->
 <section class="ov" id="ov-log">
   <div class="ovHead">
@@ -1403,7 +1469,7 @@ body.full.netv #hub::before{display:none}
       <div class="wzBrand">Magic Play&amp;Print <button class="verBtn" id="wzVer"></button></div>
       <h1>A cosa vuoi <span class="hl">giocare?</span></h1>
       <div class="wzOpts" id="wzFormats"></div>
-      <div class="wzExtra"><button class="wzOpt" id="wzTok">Stampa pedine</button><button class="wzOpt" id="wzDice">Dadi e moneta</button></div>
+      <div class="wzExtra"><button class="wzOpt" id="wzTok">Stampa pedine</button><button class="wzOpt" id="wzDice">Dadi e moneta</button><button class="wzOpt wide" id="wzCards">Cerca carte e regole</button></div>
       <div class="wzExtra"><button class="wzOpt" id="wzNet" hidden>Unisciti a una partita</button></div>
       <div class="wzSeeds" id="wzSeeds"></div>
     </div>
@@ -1590,6 +1656,45 @@ function renderSeeds(){
   document.querySelectorAll('.mSeedLbl').forEach(m => m.textContent = themeLabel().replace('Tema: ', ''));
 }
 const RMOT = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ================= Qualità degli effetti ================= */
+// Tre livelli: alta (tutto com'era), media, bassa. In automatico si parte da una stima sul telefono
+// (core e memoria) e poi si corregge con i fotogrammi misurati dopo ogni azione (vedi diagEnd):
+// si scende subito se scatta, si risale piano se resta fluido. Il livello imparato resta salvato.
+// Vale per le particelle (FX, EMB) e per alcune sfocature; i colpi dei temi (window.COLPI) non cambiano.
+const QLV = ['basso', 'medio', 'alto'];
+const QUAL = {
+  bad:0, good:0,
+  get auto(){ return !SET.quality || SET.quality === 'auto' },
+  get lv(){ return this.auto ? (SET.qAuto || qGuess()) : SET.quality },
+  get k(){ return {alto:1, medio:.6, basso:.3}[this.lv] },              // quante particelle rispetto al massimo
+  get dpr(){ return Math.min({alto:2, medio:1.5, basso:1}[this.lv], devicePixelRatio || 1) },
+  get max(){ return {alto:500, medio:300, basso:160}[this.lv] },        // particelle a schermo insieme
+  get ambMul(){ return {alto:1, medio:1.7, basso:3}[this.lv] },         // particelle di sottofondo: più rade
+  apply(){
+    QLV.forEach(l => document.body.classList.toggle('q-' + l, l === this.lv));
+    if(typeof fxSize === 'function' && FX.on) fxSize();
+    if(typeof EMB !== 'undefined'){ EMB.resize(); fgAmbient() }
+  },
+  set(lv){ if(lv === this.lv) return; SET.qAuto = lv; this.bad = this.good = 0; saveSet(); this.apply() },
+  // una misura: fotogrammi lenti oltre un quarto, o il 95° percentile oltre tre volte lo schermo = scatta
+  feed(m){
+    if(!this.auto || m.fotogrammi < 20 || !m.schermoMs) return;
+    const slow = m.lenti / m.fotogrammi, i = QLV.indexOf(this.lv);
+    if(slow > .25 || m.p95 > m.schermoMs * 3){ this.good = 0; if(++this.bad >= 2 && i > 0) this.set(QLV[i - 1]) }
+    else if(slow < .05){ this.bad = 0; if(++this.good >= 25 && i < 2) this.set(QLV[i + 1]) }
+    else { this.bad = 0; this.good = 0 }
+  }
+};
+function qGuess(){
+  const c = navigator.hardwareConcurrency || 8, m = navigator.deviceMemory || 8;
+  return c <= 2 || m <= 1 ? 'basso' : c <= 4 || m <= 3 ? 'medio' : 'alto';
+}
+// arrotondamento a caso: 1 particella al 30% resta 1 una volta su tre, così anche gli effetti piccoli si alleggeriscono.
+// Ad alta qualità il numero resta esattamente quello di prima.
+const qCount = n => RMOT ? Math.ceil(n / 4) : QUAL.k === 1 ? n : Math.floor(n * QUAL.k + Math.random());
+QLV.forEach(l => document.body.classList.toggle('q-' + l, l === QUAL.lv));
+
 function applyTheme(render){
   const B = document.body, th = THC[SET.theme] ? SET.theme : null, full = FULL();
   ['forgia','selva', ...GENT].forEach(k => B.classList.toggle('th-' + k, th === k));
@@ -2223,11 +2328,13 @@ function netBoot(){
 
 /* ================= Diagnostica ================= */
 // Misura la fluidità sul telefono vero: dopo ogni azione registra per 1,2 s quanto dura ogni fotogramma.
-// Fuori da quelle finestre non gira nulla. I risultati finiscono in «Esporta i dati raccolti».
+// Fuori da quelle finestre non gira nulla. Con la diagnostica attiva i risultati finiscono in «Esporta i dati raccolti»;
+// con la qualità degli effetti in automatico la misura gira comunque e serve a scegliere il livello (QUAL.feed).
 const DKEY = 'smtg-diag', DIAG = {on:!!SET.diag, win:null, ref:0};
 function diagSave(e){ try{ const L = load(DKEY) || []; L.push(e); localStorage.setItem(DKEY, JSON.stringify(L.slice(-300))) }catch(_){} }
+const diagWatch = () => DIAG.on || QUAL.auto;
 function diagMark(label){
-  if(!DIAG.on || document.hidden) return;
+  if(!diagWatch() || document.hidden) return;
   const now = performance.now(), w = DIAG.win;
   if(w){ w.labels.add(label); w.until = now + 1200; return }   // azioni ravvicinate: una finestra sola, più lunga
   const win = DIAG.win = {labels:new Set([label]), t0:now, until:now + 1200, d:[], last:0, lt:0, ltMax:0};
@@ -2244,16 +2351,19 @@ function diagEnd(w){
   // intervallo dello schermo: il fotogramma tipico più breve visto finora (8,3 ms a 120 Hz, 16,7 a 60 Hz)
   DIAG.ref = DIAG.ref ? Math.min(DIAG.ref, med) : med;
   const tot = w.d.reduce((a, b) => a + b, 0);
-  diagSave({t:Date.now(), v:VERSION, ev:[...w.labels].join(' + '), ms:Math.round(tot), fotogrammi:w.d.length,
+  const m = {t:Date.now(), v:VERSION, ev:[...w.labels].join(' + '), ms:Math.round(tot), fotogrammi:w.d.length,
     fps:Math.round(1000 * w.d.length / tot), tipico:+med.toFixed(1), peggiore:+d[d.length - 1].toFixed(1), p95:+d[Math.floor(d.length * .95)].toFixed(1),
-    lenti:w.d.filter(x => x > DIAG.ref * 1.5).length, schermoMs:+DIAG.ref.toFixed(1), blocchi:w.lt, bloccoMax:w.ltMax});
+    lenti:w.d.filter(x => x > DIAG.ref * 1.5).length, schermoMs:+DIAG.ref.toFixed(1), blocchi:w.lt, bloccoMax:w.ltMax, qualita:QUAL.lv};
+  if(DIAG.on) diagSave(m);
+  QUAL.feed(m);
 }
 // blocchi del processo principale oltre 50 ms (dove il telefono non riesce a disegnare)
 try{ new PerformanceObserver(l => { const w = DIAG.win; if(!w) return; for(const e of l.getEntries()){ w.lt++; w.ltMax = Math.max(w.ltMax, Math.round(e.duration)) } }).observe({entryTypes:['longtask']}) }catch(e){}
 function diagDevice(){
   return {ua:navigator.userAgent, schermo:[screen.width, screen.height], densita:devicePixelRatio, finestra:[innerWidth, innerHeight],
     core:navigator.hardwareConcurrency || null, memoriaGB:navigator.deviceMemory || null, schermoMs:DIAG.ref ? +DIAG.ref.toFixed(1) : null,
-    menoMovimento:matchMedia('(prefers-reduced-motion: reduce)').matches, nativa:NATIVE, versione:VERSION};
+    menoMovimento:matchMedia('(prefers-reduced-motion: reduce)').matches, nativa:NATIVE, versione:VERSION,
+    qualita:SET.quality || 'auto', qualitaInUso:QUAL.lv, stima:qGuess()};
 }
 // aggancio le azioni da misurare: le funzioni restano le stesse, prima di eseguirle segno l'inizio della finestra
 [['wzStep', a => 'pagina iniziale: scheda ' + a[0]], ['openOv', a => 'apre ' + a[0]], ['closeTop', () => 'chiude finestra'],
@@ -2261,8 +2371,8 @@ function diagDevice(){
  ['openDice', () => 'apre dadi'], ['quickToken', () => 'pedina rapida'], ['playIntro', () => 'animazione di inizio'],
  ['showWinner', () => 'vittoria'], ['cmdFx', () => 'effetto danni da comandante'], ['openCmdQuick', () => 'finestrella danni'], ['startGame', () => 'avvio partita']
 ].forEach(([n, lab]) => { const f = window[n]; if(typeof f !== 'function') return; window[n] = function(...a){ diagMark(lab(a)); return f.apply(this, a) } });
-document.addEventListener('pointerdown', e => { if(DIAG.on && e.target.closest && e.target.closest('#board .half')) diagMark('tocco vita') }, true);
-document.addEventListener('click', e => { if(DIAG.on && e.target.closest && e.target.closest('#dzCv')) diagMark('lancio dadi') }, true);
+document.addEventListener('pointerdown', e => { if(diagWatch() && e.target.closest && e.target.closest('#board .half')) diagMark('tocco vita') }, true);
+document.addEventListener('click', e => { if(diagWatch() && e.target.closest && e.target.closest('#dzCv')) diagMark('lancio dadi') }, true);
 if(DIAG.on) document.body.classList.add('diag');
 
 const $ = s => document.querySelector(s);
@@ -3015,6 +3125,7 @@ function renderMenu(){
     <button class="btn primary" data-act="new">Nuova partita</button>
     <button class="btn" data-act="starts">Chi inizia?</button>
     <button class="btn" data-act="dice">Dadi e moneta</button>
+    <button class="btn" data-act="cards">Cerca carte e regole</button>
     <button class="btn" data-act="log">Registro partita</button>
     ${NT.ok ? `<button class="btn" data-act="net">${NET.role ? 'Partita condivisa' : 'Gioca su più telefoni'}</button>` : ''}
     ${NET.role === 'host' ? '<button class="btn danger" data-act="netexit">Chiudi la partita condivisa</button>' : ''}
@@ -3072,10 +3183,12 @@ const menuCmd = () => `<div class="sec"><h3>Comandi</h3>
     <div class="row"><span class="lbl">Suoni</span>${tog('sound', SET.sound)}</div>
     <div class="row mTema"><span class="lbl">Tema<small class="mSeedLbl">${themeLabel().replace('Tema: ', '')}</small></span><div class="mSeeds">${seedBtns()}</div></div>
     <div class="row"><span class="lbl">Animazione di inizio partita</span>${tog('intro', SET.intro)}</div>
+    <div class="row"><span class="lbl">Qualità degli effetti</span><div class="chips">${[['auto','Auto'],['alto','Alta'],['medio','Media'],['basso','Bassa']].map(([k,l])=>`<button class="chip ${(SET.quality || 'auto') === k ? 'sel' : ''}" data-act="qual" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <p class="note">${QUAL.auto ? `In automatico l'app misura quanto è fluida e alleggerisce gli effetti se il telefono fatica. Ora: ${{alto:'alta', medio:'media', basso:'bassa'}[QUAL.lv]}.` : 'Livello fisso, scelto da te.'} Media e bassa usano meno particelle e meno risoluzione; la bassa toglie anche sfocature e sfondi in movimento.</p>
     <button class="btn" data-act="guide">Guida alle funzioni</button>
   </div>`;
 function guestMenu(){
-  return `<div class="sec"><h3>Partita</h3><button class="btn" data-act="dice">Dadi e moneta</button>
+  return `<div class="sec"><h3>Partita</h3><button class="btn" data-act="dice">Dadi e moneta</button><button class="btn" data-act="cards">Cerca carte e regole</button>
     <button class="btn danger" data-act="netexit">Esci dalla partita condivisa</button>
     <p class="note">Le pedine le stampa il telefono di ${esc(NET.hostName || 'chi ospita')}, che ha la stampante.</p></div>
   ${menuCtr()}${menuCmd()}`;
@@ -3088,6 +3201,7 @@ async function menuClick(e){
     case 'guide': history.back(); setTimeout(startTut, 380); return;
     case 'starts': history.back(); setTimeout(whoStarts, 300); return;
     case 'dice': openDice(); return;
+    case 'cards': openCards(); return;
     case 'log': openLog(); return;
     case 'suggest': openSuggest(); return;
     case 'export': exportVlog(); return;
@@ -3116,6 +3230,7 @@ async function menuClick(e){
     case 'vdev': SET.voiceDev = SET.voiceDev === false; saveSet(); break;
     case 'diag': SET.diag = DIAG.on = !SET.diag; saveSet(); document.body.classList.toggle('diag', DIAG.on); if(DIAG.on) toast('Diagnostica attiva: usa l\'app normalmente, poi esporta i dati', 3500); break;
     case 'intro': SET.intro = !SET.intro; saveSet(); break;
+    case 'qual': SET.quality = v; QUAL.bad = QUAL.good = 0; saveSet(); QUAL.apply(); break;
     case 'theme': if(!TNAME[v]){ toast(`Tema ${v[0].toUpperCase() + v.slice(1)}: in arrivo`); break }
       if(v !== (SET.theme || 'classico')){ SET.theme = v; saveSet(); applyTheme(true); toast('Tema ' + TNAME[v]) } break;
     case 'scale': SET.scale = +v; saveSet(); break;
@@ -3419,7 +3534,7 @@ const D3 = (()=>{
     })(t0);
   }
   function setup(canvas){cv=canvas;ctx=cv.getContext('2d');IMG.t.src=COIN_T;IMG.c.src=COIN_C;IMG.t.onload=IMG.c.onload=render}
-  function resize(){if(!cv)return;DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=W;cv.width=W*DPR;cv.height=H*DPR}
+  function resize(){if(!cv)return;DPR=Math.min(QUAL.lv==='basso'||QUAL.lv==='medio'?1.5:2,devicePixelRatio||1);W=cv.clientWidth;H=W;cv.width=W*DPR;cv.height=H*DPR}
   return {setup,resize,layout,roll,render,COL,setColor:c=>{color=c;render()},get color(){return color}};
 })();
 
@@ -4335,6 +4450,143 @@ async function tmPrint(seq, tk, bits, qn){
   TM.timer = setTimeout(()=>{ if(seq === TM.seq){ TM.phase = 'msg'; tmClose() } }, 1300);
 }
 
+/* ================= Cerca carte e rulings ================= */
+// Ricerca su Scryfall in italiano e in inglese insieme: la stessa ricerca parte due volte, una sui nomi inglesi e
+// una con lang:it sui nomi stampati in italiano, e i risultati si uniscono per carta (oracle_id).
+// Il dettaglio mostra il testo stampato in italiano, il testo Oracle in inglese (quello valido per le regole),
+// i formati e le rulings ufficiali, che Scryfall ha solo in inglese. Serve la rete: non è nell'archivio offline.
+const SF = 'https://api.scryfall.com/';
+const CS = {seq:0, t:0, q:'', list:[], cur:null, lang:'it'};
+async function sfJson(path){
+  const ac = new AbortController(), to = setTimeout(()=>ac.abort(), 8000);
+  let r;
+  try{ r = await fetch(SF + path, {headers:{Accept:'application/json'}, signal:ac.signal}) }
+  catch(e){ netDown = Date.now(); throw new Error('rete') }
+  finally{ clearTimeout(to) }
+  netDown = 0;
+  if(r.status === 404) return null;   // Scryfall: nessuna carta trovata
+  if(!r.ok) throw new Error('Scryfall ' + r.status);
+  return r.json();
+}
+const csNorm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const csKey = c => c.oracle_id || (c.card_faces && c.card_faces[0].oracle_id) || c.id;
+const csNameOf = c => c.printed_name || (c.card_faces ? c.card_faces.map(f => f.printed_name || f.name).join(' // ') : c.name);
+// alcune stampe italiane non riportano il tipo tradotto: se è solo il tipo principale (senza sottotipi) lo traduco io,
+// altrimenti resta l'inglese, che è meglio di un misto
+const TYPE_IT = {Legendary:'Leggendario', Basic:'Base', Snow:'Neve', World:'Mondo', Artifact:'Artefatto', Creature:'Creatura', Enchantment:'Incantesimo',
+  Instant:'Istantaneo', Sorcery:'Stregoneria', Land:'Terra', Planeswalker:'Planeswalker', Battle:'Battaglia', Kindred:'Tribale', Tribal:'Tribale'};
+const typeIt = t => t && !t.includes('—') && t.split(' ').every(w => TYPE_IT[w]) ? t.split(' ').map(w => TYPE_IT[w]).join(' ') : t;
+const csTypeOf = c => c.printed_type_line || (c.card_faces && c.card_faces[0].printed_type_line) || (c.lang === 'it' ? typeIt : t => t)(c.type_line || (c.card_faces && c.card_faces[0].type_line) || '');
+const csCost = c => c.mana_cost ?? (c.card_faces ? c.card_faces.map(f => f.mana_cost).filter(Boolean).join(' // ') : '');
+// immagine: le stampe italiane senza scansione hanno un segnaposto, in quel caso uso quella inglese
+const csImgOk = c => c && !['missing', 'placeholder'].includes(c.image_status);
+const csImg = (c, size) => c && (c.image_uris ? c.image_uris[size] : c.card_faces && c.card_faces[0].image_uris && c.card_faces[0].image_uris[size]);
+// simboli di mana, tap ecc. come pallini, colorati per i cinque colori: {2}{R}, {T}, {W/U}
+function csSym(s){
+  return esc(s || '').replace(/\{([^}]+)\}/g, (m, x) => {
+    const c = (x.match(/[WUBRG]/) || [''])[0];
+    return `<i class="ms${c ? ' m' + c : ''}">${esc(x.replace('/', ''))}</i>`;
+  });
+}
+
+function openCards(){
+  openOv('cards');
+  const inp = $('#csInput');
+  if(!CS.list.length) setTimeout(()=>inp.focus(), 320);
+}
+$('#csInput').addEventListener('input', e => {
+  clearTimeout(CS.t);
+  const q = e.target.value.trim();
+  if(q.length < 2){ CS.seq++; CS.q = ''; CS.list = []; $('#csList').innerHTML = ''; $('#csHint').hidden = false; return }
+  CS.t = setTimeout(()=>csSearch(q), 380);
+});
+$('#csInput').addEventListener('keydown', e => { if(e.key === 'Enter'){ clearTimeout(CS.t); const q = e.target.value.trim(); if(q.length >= 2) csSearch(q); e.target.blur() } });
+
+async function csSearch(q){
+  if(q === CS.q && CS.list.length) return;
+  const seq = ++CS.seq, list = $('#csList');
+  $('#csHint').hidden = true;
+  list.innerHTML = '<p class="empty">Ricerca…</p>';
+  const path = it => 'cards/search?unique=cards&order=name&q=' + encodeURIComponent('(' + q + ')' + (it ? ' lang:it' : '') + ' game:paper');
+  const [en, it] = await Promise.allSettled([sfJson(path(false)), sfJson(path(true))]);
+  if(seq !== CS.seq) return;   // nel frattempo è partita un'altra ricerca
+  if(en.status === 'rejected' && it.status === 'rejected'){
+    list.innerHTML = `<p class="empty">${en.reason.message === 'rete' ? 'Serve la connessione: la ricerca delle carte usa Scryfall e non è nell\'archivio offline.' : 'Scryfall non risponde, riprova tra poco.'}</p>`;
+    return;
+  }
+  const map = new Map();
+  ((en.value && en.value.data) || []).forEach(c => map.set(csKey(c), {en:c}));
+  ((it.value && it.value.data) || []).forEach(c => { const k = csKey(c), o = map.get(k) || {}; o.it = c; map.set(k, o) });
+  // prima chi comincia con le parole cercate (in una delle due lingue), poi chi le contiene, poi il resto
+  const nq = csNorm(q), rank = o => Math.min(...[o.it && csNameOf(o.it), o.en && o.en.name].filter(Boolean).map(n => { n = csNorm(n); return n.startsWith(nq) ? 0 : n.includes(nq) ? 1 : 2 }));
+  CS.q = q;
+  CS.list = [...map.values()].map(o => (o.r = rank(o), o)).sort((a, b) => a.r - b.r || csNorm(csNameOf(a.it || a.en)).localeCompare(csNorm(csNameOf(b.it || b.en))));
+  const more = (en.value && en.value.has_more) || (it.value && it.value.has_more);
+  csRender(more);
+}
+function csRender(more){
+  const L = CS.list, max = 80;
+  if(!L.length){ $('#csList').innerHTML = '<p class="empty">Nessuna carta trovata. Prova con una parte del nome, in italiano o in inglese.</p>'; return }
+  $('#csList').innerHTML = L.slice(0, max).map((o, i) => {
+    const c = o.it || o.en, img = csImg(csImgOk(o.it) ? o.it : (o.en || o.it), 'small');
+    const nm = csNameOf(c), enName = (o.en || o.it).name;
+    return `<button class="csItem" data-i="${i}">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async">` : '<span class="noimg"></span>'}
+      <div><div class="n"><span>${esc(nm)}</span><em>${csSym(csCost(c))}</em></div>${csNorm(nm) !== csNorm(enName) ? `<div class="e">${esc(enName)}</div>` : ''}<div class="ty">${esc(csTypeOf(c))}</div></div></button>`;
+  }).join('') + (L.length > max || more ? `<p class="csMore">Ci sono altre carte: aggiungi una parola per restringere la ricerca.</p>` : '');
+}
+$('#csList').addEventListener('click', e => { const b = e.target.closest('.csItem'); if(b){ buzz(8); openCard(CS.list[+b.dataset.i]) } });
+
+// dettaglio: quello che manca (stampa italiana, stampa inglese, rulings) arriva dopo, senza far aspettare
+async function openCard(o){
+  if(!o) return;
+  const cur = CS.cur = {it:o.it, en:o.en, rul:null, itDone:!!o.it, err:false};
+  cur.lang = o.it ? 'it' : 'en';
+  cdRender(); $('#cdBody').scrollTop = 0; openOv('card');
+  const base = o.it || o.en, oid = csKey(base);
+  const jobs = [
+    sfJson('cards/' + base.id + '/rulings').then(r => { cur.rul = (r && r.data) || [] }).catch(() => { cur.rul = []; cur.err = true })
+  ];
+  if(!o.it) jobs.push(sfJson('cards/search?unique=prints&order=released&dir=desc&q=' + encodeURIComponent('oracleid:' + oid + ' lang:it'))
+    .then(r => { cur.it = r && r.data && r.data[0] }).catch(() => {}).finally(() => { cur.itDone = true }));
+  if(!o.en) jobs.push(sfJson('cards/search?unique=cards&q=' + encodeURIComponent('oracleid:' + oid))
+    .then(r => { cur.en = r && r.data && r.data[0] }).catch(() => {}));
+  jobs.forEach(j => j.then(() => { if(CS.cur === cur) cdRender() }));
+}
+// facce: una sola per le carte normali, due per bifronte, split, avventure
+const cdFaces = c => c.card_faces && c.card_faces.length ? c.card_faces : [c];
+function cdFaceHtml(f, it){
+  const txt = it ? f.printed_text : f.oracle_text, pt = f.power != null ? f.power + '/' + f.toughness : f.loyalty != null ? 'Fedeltà ' + f.loyalty : f.defense != null ? 'Difesa ' + f.defense : '';
+  return `<div class="cdFace"><div class="hd"><span>${esc(it ? f.printed_name || f.name : f.name)}</span><span>${csSym(f.mana_cost)}</span></div>
+    <div class="ty">${esc(it ? f.printed_type_line || typeIt(f.type_line) : f.type_line)}</div>
+    <div class="cdText">${txt ? csSym(txt) : '<span class="cdNote">Nessun testo.</span>'}${pt ? `<span class="pt">${esc(pt)}</span>` : ''}</div></div>`;
+}
+const LEG = [['standard','Standard'],['commander','Commander'],['brawl','Brawl'],['oathbreaker','Oathbreaker'],['pioneer','Pioneer'],['modern','Modern'],['legacy','Legacy'],['vintage','Vintage'],['pauper','Pauper'],['standardbrawl','Standard Brawl']];
+const LEGV = {legal:'legale', not_legal:'no', banned:'bandita', restricted:'limitata'};
+function cdRender(){
+  const o = CS.cur; if(!o) return;
+  const c = o.it || o.en, en = o.en || o.it;
+  const shown = o.lang === 'it' && csImgOk(o.it) ? o.it : (o.en || o.it);
+  const img = csImg(shown, 'normal');
+  $('#cdTitle').textContent = csNameOf(c);
+  const both = o.it && o.en && csImgOk(o.it);
+  let h = img ? `<img class="cdImg" src="${esc(img)}" alt="${esc(csNameOf(shown))}">` : '';
+  if(both) h += `<div class="cdLang"><button class="chip ${o.lang === 'it' ? 'sel' : ''}" data-lang="it">Italiano</button><button class="chip ${o.lang === 'en' ? 'sel' : ''}" data-lang="en">English</button></div>`;
+  // testo italiano: quello stampato, che per le carte vecchie può essere superato dall'Oracle
+  h += `<div class="cdSec"><h3>Testo in italiano</h3>${o.it && o.it.printed_text != null || (o.it && o.it.card_faces && o.it.card_faces.some(f => f.printed_text)) ? cdFaces(o.it).map(f => cdFaceHtml(f, true)).join('') + '<p class="cdNote" style="margin-top:8px">Testo stampato sulla carta: per le carte più vecchie può essere superato dal testo Oracle qui sotto, che è quello valido per le regole.</p>'
+    : `<p class="cdNote">${o.itDone ? 'Questa carta non è stata stampata in italiano.' : 'Caricamento…'}</p>`}</div>`;
+  h += `<div class="cdSec"><h3>Testo Oracle (inglese)</h3>${cdFaces(en).map(f => cdFaceHtml(f, false)).join('')}</div>`;
+  const lg = en.legalities || {};
+  h += `<div class="cdSec"><h3>Formati</h3><div class="cdLeg">${LEG.filter(([k]) => lg[k]).map(([k, l]) => `<span class="${lg[k]}">${l}<b>${LEGV[lg[k]] || lg[k]}</b></span>`).join('')}</div></div>`;
+  h += `<div class="cdSec cdRul"><h3>Rulings${o.rul && o.rul.length ? ' (' + o.rul.length + ')' : ''}</h3>${
+    !o.rul ? '<p class="cdNote">Caricamento…</p>'
+    : o.err ? '<p class="cdNote">Non sono riuscito a scaricare le rulings: serve la connessione.</p>'
+    : !o.rul.length ? '<p class="cdNote">Nessuna ruling per questa carta.</p>'
+    : '<p class="cdNote">Chiarimenti ufficiali sulle regole di questa carta. Wizards e Scryfall li pubblicano solo in inglese.</p>' + o.rul.map(r => `<p><small>${esc(new Date(r.published_at).toLocaleDateString('it-IT'))} · ${r.source === 'wotc' ? 'Wizards of the Coast' : 'Scryfall'}</small>${csSym(r.comment)}</p>`).join('')}</div>`;
+  const body = $('#cdBody'), top = body.scrollTop;
+  body.innerHTML = h; body.scrollTop = top;
+}
+$('#cdBody').addEventListener('click', e => { const b = e.target.closest('[data-lang]'); if(b && CS.cur){ CS.cur.lang = b.dataset.lang; buzz(8); cdRender() } });
+
 /* ================= Suoni ================= */
 let actx = null;
 function sfx(kind){
@@ -4756,6 +5008,7 @@ $('#wzBack').addEventListener('click', ()=>wzStep(1));
 // dalla pagina iniziale anche senza partita: solo pedine o solo dadi
 $('#wzTok').addEventListener('click', ()=>{ buzz(15); openTokens() });
 $('#wzDice').addEventListener('click', ()=>{ buzz(15); openDice() });
+$('#wzCards').addEventListener('click', ()=>{ buzz(15); openCards() });
 function openRules(k){ const r = RULES[k]; $('#ruTitle').textContent = r.t; $('#ruBody').innerHTML = r.h; $('#ruBody').scrollTop = 0; buzz(10); openOv('rules') }
 $('#ruOk').addEventListener('click', ()=>history.back());
 $('#wzClose').addEventListener('click', ()=>{ WZ.step = 0; history.back() });
@@ -4967,7 +5220,7 @@ arcLoad().then(()=>setTimeout(()=>{
 /* ================= Effetti: particelle ================= */
 const FX = {P:[], on:false};
 function fxSize(){
-  const c = $('#fx'), d = Math.min(2, devicePixelRatio || 1), w = Math.round(innerWidth * d), h = Math.round(innerHeight * d);
+  const c = $('#fx'), d = QUAL.dpr, w = Math.round(innerWidth * d), h = Math.round(innerHeight * d);
   if(c.width !== w || c.height !== h){ c.width = w; c.height = h } // lo ricreo solo se lo schermo è cambiato
   c.getContext('2d').setTransform(d,0,0,d,0,0);
 }
@@ -4989,7 +5242,7 @@ function fxRun(){
     if(FX.P.length) requestAnimationFrame(loop); else { c.clearRect(0, 0, innerWidth, innerHeight); FX.on = false }
   })();
 }
-function fxBurst(x, y, n, cols, sp, life){ for(let i=0;i<n;i++){ const a = Math.random()*6.283, v = sp*(.3+Math.random()); FX.P.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, l:life, m:life, col:cols[i % cols.length], s:2+Math.random()*3}) } fxRun() }
+function fxBurst(x, y, n, cols, sp, life){ n = qCount(n); for(let i=0;i<n;i++){ const a = Math.random()*6.283, v = sp*(.3+Math.random()); FX.P.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, l:life, m:life, col:cols[i % cols.length], s:2+Math.random()*3}) } fxRun() }
 function fxRing(x, y, col, max){ FX.P.push({ring:1, x, y, r:10, max, l:32, m:32, col}); fxRun() }
 function fxBurstAt(el, n, cols){ if(!el) return; const r = el.getBoundingClientRect(); fxBurst(r.left + r.width/2, r.top + r.height/2, n, cols, 4.5, 34) }
 window.addEventListener('resize', ()=>{ if(FX.on) fxSize() });
@@ -5046,7 +5299,7 @@ window.lifeHoles = lifeHoles;
 const EMB = (()=>{
   const cv = document.createElement('canvas'); cv.id = 'fx2'; document.body.appendChild(cv);
   const ctx = cv.getContext('2d'); let W = 0, H = 0, D = 1, P = [], run = false, last = 0, amb = null, ambT = 0;
-  function size(){ D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D) }
+  function size(){ D = QUAL.dpr; W = innerWidth; H = innerHeight; cv.width = Math.round(W * D); cv.height = Math.round(H * D) }
   size(); addEventListener('resize', size);
   const pick = a => a[Math.random() * a.length | 0];
   function go(){ if(run) return; run = true; cv.classList.add('on'); last = performance.now(); requestAnimationFrame(loop) }
@@ -5062,6 +5315,7 @@ const EMB = (()=>{
     if(amb){ ambT += dt; while(ambT > amb.every){ ambT -= amb.every; amb.spawn() }
       if(amb.em) amb.em.forEach(e => { e.t -= dt; while(e.t <= 0){ e.t += e.every * (.6 + Math.random() * .8); e.fn() } }) }
     ctx.setTransform(D, 0, 0, D, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
+    const glow = QUAL.lv !== 'basso';   // in bassa niente alone attorno alle braci: metà del disegno
     P = P.filter(p => {
       p.a += dt; if(p.a >= p.life) return false; const k = p.a / p.life;
       if(p.ring){ const rr = Math.max(0, p.r0 + (p.r1 - p.r0) * (1 - Math.pow(1 - k, 3))); ctx.globalAlpha = (1 - k) * .9; ctx.strokeStyle = p.c; ctx.lineWidth = p.w * (1 - k) + 1; ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 6.2832); ctx.stroke(); return true }
@@ -5078,7 +5332,8 @@ const EMB = (()=>{
         ctx.beginPath(); ctx.moveTo(-r * 1.7, 0); ctx.quadraticCurveTo(0, -r * 1.15, r * 1.7, 0); ctx.quadraticCurveTo(0, r * 1.15, -r * 1.7, 0); ctx.fill();
         ctx.setTransform(D, 0, 0, D, 0, 0); ctx.globalCompositeOperation = 'lighter'; return true }
       if(p.streak){ ctx.strokeStyle = p.c; ctx.lineWidth = p.s; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x - p.vx * p.streak, p.y - p.vy * p.streak); ctx.lineTo(p.x, p.y); ctx.stroke() }
-      else { const r = Math.max(0, p.s * (1 - k * .5)); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill(); ctx.globalAlpha = al * .16; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.2, 0, 6.2832); ctx.fill() }
+      else { const r = Math.max(0, p.s * (1 - k * .5)); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
+        if(glow){ ctx.globalAlpha = al * .16; ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.2, 0, 6.2832); ctx.fill() } }
       return true;
     });
     ctx.globalAlpha = 1;
@@ -5087,7 +5342,7 @@ const EMB = (()=>{
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'lighter';
     if(!P.length && !B.length && !amb){ ctx.clearRect(0, 0, W, H); run = false; cv.classList.remove('on') }
   }
-  const add = p => { if(P.length < 500){ p.a = 0; p.ph = Math.random() * 6.28; P.push(p) } };
+  const add = p => { if(P.length < QUAL.max){ p.a = 0; p.ph = Math.random() * 6.28; P.push(p) } };
   // ---- pagina iniziale: piccole immagini sfumate disegnate una volta sola (bolle, nuvole, fumo, stelline, gocce di lava)
   const SPRC = {};
   function SPR(kind, col){
@@ -5296,9 +5551,10 @@ const EMB = (()=>{
     return true;
   }
   return {
-    burst(x, y, o){ const n = RMOT ? Math.ceil(o.n / 4) : o.n; for(let i = 0; i < n; i++){ const a = (o.dir ?? 0) + (Math.random() - .5) * (o.spread ?? 6.28), v = o.speed * (.35 + Math.random() * .9);
+    resize: size,
+    burst(x, y, o){ const n = qCount(o.n); for(let i = 0; i < n; i++){ const a = (o.dir ?? 0) + (Math.random() - .5) * (o.spread ?? 6.28), v = o.speed * (.35 + Math.random() * .9);
       add(leafy(o, {x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:o.g ?? 0, drag:o.drag ?? 2.2, life:o.life * (.6 + Math.random() * .6), c:pick(o.cols), s:o.size ?? (1.2 + Math.random() * 1.6), streak:o.streak ?? .035})) } go() },
-    embers(x, y, o){ const n = RMOT ? Math.ceil(o.n / 4) : o.n; for(let i = 0; i < n; i++){ const a = (o.dir ?? -1.57) + (Math.random() - .5) * (o.spread ?? 1.2), v = o.speed * (.3 + Math.random() * .8);
+    embers(x, y, o){ const n = qCount(o.n); for(let i = 0; i < n; i++){ const a = (o.dir ?? -1.57) + (Math.random() - .5) * (o.spread ?? 1.2), v = o.speed * (.3 + Math.random() * .8);
       add(leafy(o, {x:x + (Math.random() - .5) * (o.w ?? 0), y:y + (Math.random() - .5) * (o.h ?? 0), vx:Math.cos(a) * v, vy:Math.sin(a) * v, g:o.g ?? 0, drag:o.drag ?? 1, life:o.life * (.6 + Math.random() * .7), c:pick(o.cols), s:o.size ?? (1.4 + Math.random() * 1.8), flick:true, wob:o.wob ?? 3})) } go() },
     ring(x, y, c, r1, life = .6, w = 8){ add({ring:1, x, y, r0:8, r1, c, life, w}); go() },
     // fulmine tra due punti: live = segue il dito finché non lo spengo con stop()
@@ -5313,7 +5569,7 @@ const EMB = (()=>{
     // Selva: radice spinosa che cresce da un punto all'altro, resta un attimo e si ritira (live = segue il dito)
     root(o){ const b = mkRoot(o); if(B.length < 80) B.push(b); go(); return b },
     shock(r, life = 1.2, sz = 1){ if(RMOT) return; B.push({shock:1, a:0, t:0, r, life, sz}); go() },
-    converge(x, y, n, cols, dur = .7){ if(RMOT) n = Math.ceil(n / 4); for(let i = 0; i < n; i++){ const a = Math.random() * 6.28, rr = 120 + Math.random() * 160;
+    converge(x, y, n, cols, dur = .7){ n = qCount(n); for(let i = 0; i < n; i++){ const a = Math.random() * 6.28, rr = 120 + Math.random() * 160;
       add({x:x + Math.cos(a) * rr, y:y + Math.sin(a) * rr, vx:-Math.sin(a) * 120, vy:Math.cos(a) * 120, tx:x, ty:y, pull:26, life:dur * (.8 + Math.random() * .4), c:pick(cols), s:1.3 + Math.random() * 1.5, flick:true}) } go() },
     ambient(on, kind){
       // spegnendo, le braci già in volo si dissolvono in mezzo secondo invece di salire sul tavolo
@@ -5330,7 +5586,7 @@ const EMB = (()=>{
         mox:{y:'a', v:[-6, 6], c:['#9BEFFA','#E0B060','#C9F6FF','#B48A42'], s:[.7, 1.5], l:[4, 6]}}[kind];
       const gn = () => { const r = (a) => a[0] + Math.random() * (a[1] - a[0]);
         add({amb:true, x:Math.random() * W, y:G.y === 'b' ? H + 6 : G.y === 't' ? -6 : Math.random() * H, vx:(Math.random() - .5) * (G.y === 'a' ? 16 : 12), vy:r(G.v), drag:0, life:r(G.l), c:pick(G.c), s:r(G.s), flick:true, wob:2 + Math.random() * 3}) };
-      amb = on && !RMOT ? {kind, every:kind === 'selva' ? .12 : G ? (kind === 'abisso' ? .3 : kind === 'cripta' ? .9 : .16) : .07, spawn:kind === 'selva' ? sv : G ? gn : fg,
+      amb = on && !RMOT ? {kind, every:QUAL.ambMul * (kind === 'selva' ? .12 : G ? (kind === 'abisso' ? .3 : kind === 'cripta' ? .9 : .16) : .07), spawn:kind === 'selva' ? sv : G ? gn : fg,
         em:(HOME[kind] || []).map(e => ({every:e.every, fn:e.fn, t:e.first ?? e.every * Math.random()}))} : null;
       if(amb) go() },
   };
@@ -5528,8 +5784,15 @@ function fgCtr(i, k, up){
   if(up){ const c = fgC(b), P = pal(); EMB.burst(c.x, c.y, {n:P.leaf ? 5 : 10, speed:P.leaf ? 150 : 200, life:P.leaf ? .8 : .45, cols:P.spark, drag:4, leaf:P.leaf}) }
 }
 // inizio partita: il simbolo cade con un'onda d'urto, le schede escono dal centro, i punti vita salgono da zero
-function fgCount(el, to, dur, delay){
-  setTimeout(()=>{ const t0 = performance.now(); (function f(t){ const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if(k < 1 && INTRO) requestAnimationFrame(f); else el.textContent = to })(t0) }, delay);
+// fa partire fn quando l'animazione a è arrivata a ms dal suo inizio vero: se il telefono è lento a disegnare
+// il primo fotogramma, l'animazione parte in ritardo, e un setTimeout contato dalla chiamata arriverebbe in anticipo
+function atAnim(a, ms, fn){
+  let h = 0; const go = () => { h = setTimeout(fn, Math.max(0, ms - (a.currentTime || 0))) };
+  a.ready.then(go, ()=>{});
+  return () => clearTimeout(h);
+}
+function fgCount(el, to, dur, delay, a){
+  (a ? (d, f) => atAnim(a, d, f) : (d, f) => setTimeout(f, d))(delay, ()=>{ const t0 = performance.now(); (function f(t){ const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if(k < 1 && INTRO) requestAnimationFrame(f); else el.textContent = to })(t0) });
 }
 function playIntroF(){
   document.body.classList.remove('preintro');
@@ -5537,12 +5800,14 @@ function playIntroF(){
   const skip = document.createElement('div'); skip.id = 'introSkip'; document.body.appendChild(skip);
   const anims = [], T = [];
   cells.forEach(el => el.style.opacity = 0);
-  const done = () => { if(!INTRO) return; INTRO = null; T.forEach(clearTimeout); anims.forEach(a => { try{ a.finish() }catch(e){} });
+  const done = () => { if(!INTRO) return; INTRO = null; T.forEach(t => typeof t === 'function' ? t() : clearTimeout(t)); anims.forEach(a => { try{ a.finish() }catch(e){} });
     cells.forEach(el => el.style.opacity = ''); S.players.forEach((p, i) => updateCell(i)); skip.remove(); maybeTut() };
   INTRO = {done};
   skip.addEventListener('pointerdown', e => { e.preventDefault(); done() });
-  anims.push(hub.animate([{transform:'scale(5) rotate(-30deg)', opacity:0}, {opacity:1, offset:.4}, {transform:'none', opacity:1}], {duration:520, easing:'cubic-bezier(.55,0,1,.45)'}));
-  T.push(setTimeout(()=>{
+  const fall = hub.animate([{transform:'scale(5) rotate(-30deg)', opacity:0}, {opacity:1, offset:.4}, {transform:'none', opacity:1}], {duration:520, easing:'cubic-bezier(.55,0,1,.45)'});
+  anims.push(fall);
+  // l'onda d'urto parte quando il simbolo tocca davvero il tavolo, non 500 ms dopo la chiamata
+  T.push(atAnim(fall, 500, ()=>{
     if(!INTRO) return;
     const P = pal();
     EMB.ring(c.x, c.y, P.ring[0], Math.max(innerWidth, innerHeight) * .55, .7, 10); EMB.ring(c.x, c.y, P.ring[1], innerWidth * .4, .5, 6);
@@ -5551,10 +5816,11 @@ function playIntroF(){
     anims.push($('#board').animate([{translate:'0 0'},{translate:'-6px 5px'},{translate:'5px -4px'},{translate:'-3px 2px'},{translate:'0 0'}], {duration:320}));
     buzz([40, 30, 20]); sfx('found');
     cells.forEach((el, i) => { const r = fgC(el); el.style.opacity = '';
-      anims.push(el.animate([{transform:`translate(${c.x - r.x}px,${c.y - r.y}px) scale(.15) rotate(${i % 2 ? 14 : -14}deg)`, opacity:0}, {transform:'none', opacity:1}], {duration:620, delay:60 + i * 60, easing:FG_EASE.spring, fill:'backwards'}));
-      fgCount(el.querySelector('.life'), S.players[i].life, 650, 160 + i * 60) });
+      const out = el.animate([{transform:`translate(${c.x - r.x}px,${c.y - r.y}px) scale(.15) rotate(${i % 2 ? 14 : -14}deg)`, opacity:0}, {transform:'none', opacity:1}], {duration:620, delay:60 + i * 60, easing:FG_EASE.spring, fill:'backwards'});
+      anims.push(out);
+      fgCount(el.querySelector('.life'), S.players[i].life, 650, 160 + i * 60, out) });
     T.push(setTimeout(done, 60 + cells.length * 60 + 800));
-  }, 500));
+  }));
 }
 // pedina rapida: le scintille convergono, la carta entra girando; conto alla rovescia e stampa lasciano scintille
 function fgTokStart(){ const c = fgC($('#ov-modal .fgRays')); EMB.converge(c.x, c.y, 90, pal().glow, .75) }
@@ -5598,8 +5864,9 @@ function fgWin(i){
   hl.innerHTML = [...'Vittoria'].map(ch => `<span>${ch}</span>`).join('');
   nm.style.setProperty('--wc', col); nm.style.setProperty('--wt', COLORS[S.players[i].color].fg);
   [...hl.children].forEach((sp, k) => sp.animate([{transform:'translateY(-140%) rotate(-25deg) scale(1.6)', opacity:0}, {transform:'none', opacity:1}], {duration:560, delay:80 + k * 70, easing:FG_EASE.spring, fill:'backwards'}));
-  nm.animate([{transform:'scale(2.2) skewX(-8deg)', opacity:0}, {transform:'scale(1) skewX(-8deg)', opacity:1}], {duration:420, delay:640, easing:'cubic-bezier(.55,0,1,.45)', fill:'backwards'});
-  setTimeout(()=>{ const c = fgC(nm); EMB.ring(c.x, c.y, col, 160, .6, 8); $('#ov-win .dlgCard').animate([{translate:'0 0'},{translate:'-5px 4px'},{translate:'4px -3px'},{translate:'0 0'}], {duration:260}) }, 1060);
+  const slam = nm.animate([{transform:'scale(2.2) skewX(-8deg)', opacity:0}, {transform:'scale(1) skewX(-8deg)', opacity:1}], {duration:420, delay:640, easing:'cubic-bezier(.55,0,1,.45)', fill:'backwards'});
+  // anello e scossa quando la targhetta atterra davvero (fine della sua animazione)
+  atAnim(slam, 1060, ()=>{ const c = fgC(nm); EMB.ring(c.x, c.y, col, 160, .6, 8); $('#ov-win .dlgCard').animate([{translate:'0 0'},{translate:'-5px 4px'},{translate:'4px -3px'},{translate:'0 0'}], {duration:260}) });
   for(let k = 0; k < 9; k++) setTimeout(()=>{ if(stack[stack.length - 1] !== 'win') return;
     const x = innerWidth * (.15 + Math.random() * .7), y = innerHeight * (.1 + Math.random() * .3);
     const P = pal(); EMB.ring(x, y, P.ring[0], 70 + Math.random() * 40, .5, 4);

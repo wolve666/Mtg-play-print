@@ -88,3 +88,9 @@ Da fare / aperto:
 - Vedi `V2.md`, «Segnalazioni di Federico sull'APK 2.2.0» (punti 1-6) e le schermate in `grafica/segnalazioni/`.
 - Prove nuove usate in questa sessione (nel cestino della sessione, non nel repository): Commander a 4 con le frecce gialle (Giocatore 3 colpisce 1, 2 e 4), 6 e 2 giocatori, veli dei passaggi fermati a 20/35/50/65/80%, aperture dei menu fermate a 30/60%, colpo con OK.
 - Domani Federico prova l'APK: aspettare le sue osservazioni prima di toccare altro.
+
+## 10 dicembre 2026: v2.2.8 (cerca carte, qualità degli effetti)
+- **Attenzione al ramo di partenza**: l'ultima versione è sul ramo `claude/santuario-concept-7kf6k1` (2.2.7), non su `main` (0.19.1) né su `v2-prerelease` (2.1.3). Prima di cominciare, controllare `var APPV` sui rami (`git show <ramo>:index.html | grep APPV`). In questa sessione il lavoro era partito per errore da `main` ed è stato rifatto sopra la 2.2.7, sul ramo `claude/exciting-cerf-duu5ax`.
+- Fatto nella 2.2.8 (vedi `README.md`): «Cerca carte e regole» (Scryfall, italiano e inglese, rulings) e «Qualità degli effetti» (`QUAL`, livelli alto/medio/basso, classi `q-*` sul body, `qCount` per le particelle, misura agganciata a `diagEnd`).
+- `prove/field.js` di base confronta con la beta 2.1.3 e dà sempre DIFF: per vedere se una modifica cambia il gioco su un telefono usare `BASE=<ramo della versione precedente>`. Il caso «classico, 4 giocatori» a volte dà DIFF anche confrontando una versione con se stessa (animazione).
+- Scryfall blocca per un minuto chi fa troppe richieste ravvicinate: nelle prove automatiche tenere poche ricerche.

@@ -35,6 +35,9 @@ Scarica l'ultima `MagicPlayPrint.apk` da [Releases](https://github.com/wolve666/
 - Ogni giocatore può usare il proprio telefono: uno crea la partita condivisa, gli altri si uniscono. I telefoni si collegano tra loro senza internet (Bluetooth e Wi‑Fi di Android).
 - Ognuno vede il proprio campo in grande e in alto i quadratini degli avversari, con vita, veleno, danni da comandante, monarca, iniziativa e benedizione.
 
+**Carte e regole**
+- «Cerca carte e regole», dalla pagina iniziale o dal Menu: ricerca per nome in italiano o in inglese, scheda con testo italiano e Oracle, formati e rulings ufficiali. Serve la rete.
+
 **Temi**
 - Due temi da scegliere nel Menu: Classico e Forgia (acciaio scuro, braci, angoli tagliati, animazioni particellari).
 - In prova (prerelease): i sei temi a colori, Forgia, Selva, Abisso, Cripta, Santuario e Mox, ognuno in versione completa (immagini dipinte) e liscia.
@@ -71,6 +74,18 @@ Struttura:
 - **Prova privata** (`uscita: prova-privata`, con i giorni di validità): come la prova generale, l'app scade dopo N giorni e si blocca, ma l'APK resta solo tra gli allegati della compilazione, niente vetrina. Contro l'orologio portato indietro l'app ricorda l'ora più avanti che ha visto (e l'ora della compilazione) e, con internet, chiede l'ora vera.
 
 ## Registro delle modifiche
+
+### v2.2.8 (prerelease, da compilare)
+Solo per Federico. Codice pronto, APK non ancora compilata: si compila quando lo dice lui. Contiene anche tutta la 2.2.7.
+- **Cerca carte e regole**: nuovo tasto nella pagina iniziale (sotto «Stampa pedine» e «Dadi e moneta») e nel Menu, sezione Partita (anche per gli ospiti). La ricerca su Scryfall parte insieme sui nomi inglesi e su quelli italiani e unisce i risultati: «fulmine» trova Fulmine (Lightning Bolt), «chalice of the void» trova Calice del Nulla. Basta una parte del nome; funziona anche la sintassi di Scryfall (`t:dragon c:r`). Serve la rete.
+- **Scheda della carta**: immagine Italiano/English, testo stampato in italiano (con l'avviso che per le carte vecchie vale l'Oracle), testo Oracle inglese, facce delle bifronte e split, legalità nei formati principali, rulings ufficiali con data e fonte (solo in inglese, come le pubblicano Wizards e Scryfall). Quando una stampa italiana non riporta il tipo tradotto, il tipo principale lo traduce l'app.
+- **Qualità degli effetti** (Menu, sotto «Animazione di inizio partita»): Auto, Alta, Media, Bassa. In Auto l'app parte da una stima sul telefono (core e memoria) e misura la fluidità dopo ogni azione, con lo stesso sistema della diagnostica: se scatta due volte di fila scende di un livello, se resta fluida a lungo risale; il livello imparato resta salvato. Alta è identica a prima.
+  - Media: circa il 60% delle particelle, canvas a 1,5× invece di 2×, particelle di sottofondo della pagina iniziale più rade.
+  - Bassa: circa il 30% delle particelle, canvas a 1×, niente alone attorno alle braci, sottofondo ancora più rado, niente sfocature dietro pannelli e finestre (nel Classico fondi più coprenti al loro posto), sfondi e aloni fermi, niente ombra sulla linea dei danni da comandante.
+  - I colpi dei temi non cambiano con la qualità.
+- **Inizio partita e vittoria (temi ricchi, un telefono)**: l'onda d'urto e i punti vita che salgono, e l'anello sulla targhetta della vittoria, partono dall'inizio vero della loro animazione invece che da un timer: sui telefoni lenti restano sincronizzati. Sui telefoni veloci non cambia niente.
+- La diagnostica esportata riporta anche la qualità in uso per ogni misura.
+- Prove: `solo`, `nettest`, `bye`, `drag`, `exp` passate; `field` con `BASE=` la 2.2.7 identica (salvo la differenza casuale che dà anche la 2.2.7 con se stessa); `screens` con gli stessi problemi della 2.2.7, nessuno nuovo; `temi` con il tasto nuovo a posto in tutti i temi.
 
 ### v2.2.7 (prerelease, da compilare)
 Solo per Federico. Codice pronto, APK non ancora compilata: si compila quando lo dice lui.
