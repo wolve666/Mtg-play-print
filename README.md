@@ -75,17 +75,18 @@ Struttura:
 
 ## Registro delle modifiche
 
-### v2.2.8 (prerelease, da compilare)
-Solo per Federico. Codice pronto, APK non ancora compilata: si compila quando lo dice lui. Contiene anche tutta la 2.2.7.
+### v2.2.8 (prerelease, APK di prova)
+Solo per Federico: APK compilata come allegato, non pubblicata. Contiene anche tutta la 2.2.7.
 - **Cerca carte e regole**: nuovo tasto nella pagina iniziale (sotto «Stampa pedine» e «Dadi e moneta») e nel Menu, sezione Partita (anche per gli ospiti). La ricerca su Scryfall parte insieme sui nomi inglesi e su quelli italiani e unisce i risultati: «fulmine» trova Fulmine (Lightning Bolt), «chalice of the void» trova Calice del Nulla. Basta una parte del nome; funziona anche la sintassi di Scryfall (`t:dragon c:r`). Serve la rete.
 - **Scheda della carta**: immagine Italiano/English, testo stampato in italiano (con l'avviso che per le carte vecchie vale l'Oracle), testo Oracle inglese, facce delle bifronte e split, legalità nei formati principali, rulings ufficiali con data e fonte (solo in inglese, come le pubblicano Wizards e Scryfall). Quando una stampa italiana non riporta il tipo tradotto, il tipo principale lo traduce l'app.
-- **Qualità degli effetti** (Menu, sotto «Animazione di inizio partita»): Auto, Alta, Media, Bassa. In Auto l'app parte da una stima sul telefono (core e memoria) e misura la fluidità dopo ogni azione, con lo stesso sistema della diagnostica: se scatta due volte di fila scende di un livello, se resta fluida a lungo risale; il livello imparato resta salvato. Alta è identica a prima.
+- **Qualità degli effetti** (Menu, sotto «Animazione di inizio partita»): Auto, Alta, Media, Bassa. In Auto l'app parte da una stima sul telefono (core e memoria) e misura la fluidità dopo ogni azione, con lo stesso sistema della diagnostica: se scatta tre misure di fila scende di un livello, se resta fluida a lungo (25 misure) risale; il livello imparato resta salvato. Non misura nei primi 8 secondi dall'apertura né quando un singolo blocco supera 250 ms (caricamenti, non lentezza del telefono), così un telefono veloce non scende per sbaglio. Alta è identica a prima.
   - Media: circa il 60% delle particelle, canvas a 1,5× invece di 2×, particelle di sottofondo della pagina iniziale più rade.
   - Bassa: circa il 30% delle particelle, canvas a 1×, niente alone attorno alle braci, sottofondo ancora più rado, niente sfocature dietro pannelli e finestre (nel Classico fondi più coprenti al loro posto), sfondi e aloni fermi, niente ombra sulla linea dei danni da comandante.
   - I colpi dei temi non cambiano con la qualità.
 - **Inizio partita e vittoria (temi ricchi, un telefono)**: l'onda d'urto e i punti vita che salgono, e l'anello sulla targhetta della vittoria, partono dall'inizio vero della loro animazione invece che da un timer: sui telefoni lenti restano sincronizzati. Sui telefoni veloci non cambia niente.
 - La diagnostica esportata riporta anche la qualità in uso per ogni misura.
-- Prove: `solo`, `nettest`, `bye`, `drag`, `exp` passate; `field` con `BASE=` la 2.2.7 identica (salvo la differenza casuale che dà anche la 2.2.7 con se stessa); `screens` con gli stessi problemi della 2.2.7, nessuno nuovo; `temi` con il tasto nuovo a posto in tutti i temi.
+- **App più leggera all'avvio**: le immagini dei colpi dei temi (circa 10,8 MB in tutto) non si caricano più tutte: si carica solo il pacchetto del tema scelto più quelli di cui i suoi colpi si servono (Santuario: santuario+mox; Mox: mox+abisso; Abisso: abisso+cripta; Cripta: cripta+forgia; Forgia: forgia+mox+selva; Selva: selva+abisso+cripta+forgia). Nel Classico non se ne carica nessuno. Cambiando tema si carica quello che manca; nel gioco su più telefoni si caricano tutti, perché ogni telefono può avere un tema diverso.
+- Prove: `solo`, `nettest`, `bye`, `drag`, `exp` passate; `field` con `BASE=` la 2.2.7 identica (salvo la differenza casuale che dà anche la 2.2.7 con se stessa); `screens` con gli stessi problemi della 2.2.7, nessuno nuovo; `temi` con il tasto nuovo a posto in tutti i temi; `colpi`, `vita`, `santuario-tavolo` passate come la 2.2.7.
 
 ### v2.2.7 (prerelease, da compilare)
 Solo per Federico. Codice pronto, APK non ancora compilata: si compila quando lo dice lui.
