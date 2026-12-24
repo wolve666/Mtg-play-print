@@ -16,7 +16,7 @@ Aggiornato al 21 novembre 2026 (sera). Leggere anche `V2.md` (decisioni e storia
 - Vetrina pubblica con sole APK: `wolve666/MagicPlayPrint-app` (release, `index.html` per gli aggiornamenti dentro l'app, README pubblico).
 - **`v2-prerelease`**: ramo di lavoro attuale (temi nuovi, interfacce, animazioni, ottimizzazioni). Le APK da qui escono solo come allegato, per Federico.
 - `ccr-cf6217e4-l2vj20`: ramo della **V2 beta, ferma alla 2.1.3** (pubblicata nella vetrina come `v2.1.3-beta`, scade intorno al 20 dicembre 2026). Solo correzioni urgenti, da riportare anche sulla prerelease.
-- `main`: versione definitiva per tutti (ancora la 0.19.x). Un push su `main` pubblica una release definitiva: mai senza conferma.
+- `main`: versione definitiva per tutti (2.3.0, dal 24 dicembre 2026, scelta da Federico). Un push su `main` pubblica una release definitiva: mai senza conferma.
 
 ## Com'è fatta l'app
 - Tutto sta in `index.html` (interfaccia e logica, circa 4600 righe). La parte nativa Java in `native/`: Bluetooth classico, dettatura, gesti, Nearby Connections (`NearbyPlugin.java`). Se cambia `native/` va alzato `APPN` in `index.html`.

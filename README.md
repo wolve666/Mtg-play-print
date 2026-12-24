@@ -75,8 +75,8 @@ Struttura:
 
 ## Registro delle modifiche
 
-### v2.3.0 (prerelease, APK di prova)
-Solo per Federico. Contiene anche tutta la 2.2.8.
+### v2.3.0 (definitiva)
+Prima versione definitiva della V2: contiene tutto il lavoro delle versioni di prova dalla 2.0.0 alla 2.2.8.
 - **Qualità di stampa «Foto»** (di serie): riduzione dell'immagine più fine, tutta la scala dal nero al bianco, soggetto staccato dallo sfondo, dettagli affilati e sfumature con Floyd–Steinberg a serpentina. Neri e bianchi pieni restano senza puntini. «Classica» è la stampa di prima.
 - **Stampa lenta** (No, Media, Lenta; di serie No): comando ESC 7, scalda meno punti insieme e con più pausa, così la carta scorre piano e i dati arrivano in tempo. Da verificare sulla stampante vera: non tutte lo capiscono.
 - **Prova qualità**: stampa la stessa figura in quattro modi (A classica, B foto, C foto + media, D foto + lenta); la lettera scelta nel Menu imposta tutto.
