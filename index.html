@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <script>
 // versione di questo file e della parte nativa (APPN si alza solo quando cambia il codice Java)
-var APPV = '2.2.8', APPN = 10;
+var APPV = '2.3.0', APPN = 10;
 // aggiornamenti in app: se è stata scaricata una versione più nuova e compatibile, parte quella al posto di questa
 (function(){
   if(window.__LIVE) return;
@@ -1622,7 +1622,7 @@ if(!S){
   S.players = freshPlayers(4, 40);
 }
 // al primo avvio parte Mana, il tema base
-let SET = Object.assign({theme:'classico', bright:1, chunk:100, holdMode:'repeat', vibrate:true, wake:true, voiceLog:true, sound:true, clips:false, intro:true, prModel:'auto', speed:'bal', heat:0, scale:100, dh:false, page:false}, load(SKEY) || {});
+let SET = Object.assign({theme:'classico', bright:1, chunk:100, holdMode:'repeat', vibrate:true, wake:true, voiceLog:true, sound:true, clips:false, intro:true, prModel:'auto', speed:'bal', heat:0, scale:100, dh:false, page:false, prq:'foto', slow:0}, load(SKEY) || {});
 SET.show = Object.assign({poison:true, energy:false, exp:true, rad:false, tax:true}, SET.show || {});
 // 0.15.7: l'esperienza esce dal pannello personale e si sposta nella Scheda completa, quindi la accendo lì una volta per tutti
 /* ================= Tema ================= */
@@ -2204,7 +2204,7 @@ async function netPrintRun(){
       const fw = netPrinterAt();
       if(!fw){ if(!mine) toast(`${who} vuole stampare ${j.tk.name}: nessun telefono ha la stampante collegata`, 4000); back(false, 'nessun telefono ha la stampante collegata'); continue }
       const jid = Math.random().toString(36).slice(2, 9), by = NET.names[fw.id] || 'un altro telefono';
-      NPW[jid] = {back, by, t:setTimeout(() => { if(NPW[jid]){ delete NPW[jid]; back(false, 'stampa non riuscita') } }, 90000)};
+      NPW[jid] = {back, by, t:setTimeout(() => { if(NPW[jid]){ delete NPW[jid]; back(false, 'stampa non riuscita') } }, 70000 + 20000 * j.n)};
       netSend([fw.ep], {t:'pjob', jid, tk:j.tk, n:j.n, who});
       logEv(`Pedina ${j.tk.name}${x} di ${who}: la stampa ${by}`);
     }catch(e){ back(false, 'stampa interrotta') }
@@ -3107,6 +3107,11 @@ function renderMenu(){
     <div class="row"><span class="lbl" id="prStatus"></span></div>
     <button class="btn" data-act="prconnect" id="prConnect">Collega stampante</button>
     <button class="btn" data-act="prtest">Stampa di prova</button>
+    <button class="btn" data-act="prqtest">Prova qualità (stampa A, B, C, D)</button>
+    <div class="row"><span class="lbl">La migliore</span><div class="chips">${Object.keys(PRQ).map(k=>`<button class="chip ${prqCur()===k?'sel':''}" data-act="prqpick" data-v="${k}">${k}</button>`).join('')}</div></div>
+    <div class="row"><span class="lbl">Qualità di stampa</span><div class="chips">${[['foto','Foto'],['classica','Classica']].map(([k,l])=>`<button class="chip ${SET.prq===k?'sel':''}" data-act="prq" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="row"><span class="lbl">Stampa lenta</span><div class="chips">${['No','Media','Lenta'].map((l,k)=>`<button class="chip ${(SET.slow||0)===k?'sel':''}" data-act="slow" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <p class="note">Foto: più sfumature. Stampa lenta: carta più piano, neri più uniformi e meno stacchi. Se escono caratteri strani la stampante non la supporta: scegli No. Per tornare alla velocità normale spegni e riaccendi la stampante.</p>
     <div class="row"><span class="lbl">Ultima stampa</span><span class="note" style="margin:0;text-align:right">${printer.last ? esc(printer.last) : '—'}</span></div>
     <div class="row"><span class="lbl">Luminosità stampa</span><div class="stepper"><button data-act="br" data-v="-1">−</button><output>${(SET.bright>0?'+':'') + SET.bright}</output><button data-act="br" data-v="1">+</button></div></div>
     <div class="row"><span class="lbl">Modello</span>
@@ -3240,6 +3245,10 @@ async function menuClick(e){
     case 'theme': if(!TNAME[v]){ toast(`Tema ${v[0].toUpperCase() + v.slice(1)}: in arrivo`); break }
       if(v !== (SET.theme || 'classico')){ SET.theme = v; saveSet(); applyTheme(true); toast('Tema ' + TNAME[v]) } break;
     case 'scale': SET.scale = +v; saveSet(); break;
+    case 'prqtest': testQuality(); return;
+    case 'prqpick': [SET.prq, SET.slow] = PRQ[v]; saveSet(); break;
+    case 'prq': SET.prq = v; saveSet(); break;
+    case 'slow': SET.slow = +v; saveSet(); break;
     case 'dh': SET.dh = !SET.dh; saveSet(); break;
     case 'page': SET.page = !SET.page; saveSet(); break;
     case 'arcdl': arcSync(); break;
@@ -4648,21 +4657,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function loadImg(src){ return new Promise((ok, ko)=>{
   const i = new Image(), to = setTimeout(()=>ko(new Error('immagine: tempo scaduto')), 20000);
   i.crossOrigin = 'anonymous'; i.onload = ()=>{ clearTimeout(to); ok(i) }; i.onerror = e=>{ clearTimeout(to); ko(e) }; i.src = src }) }
-async function makeBits(src){
+async function makeBits(src, prq = SET.prq){
   const img = await loadImg(src);
   // meno dati = meno pause: pedina ridotta e/o doppia altezza (la stampante raddoppia ogni riga da sola)
   const W0 = prProf().w, w = Math.round(W0 * (SET.scale||100) / 800) * 8, dh = !!SET.dh;
   const h = Math.round(w * img.naturalHeight / img.naturalWidth / (dh ? 2 : 1));
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,w,h); cx.drawImage(img, 0, 0, w, h);
-  const d = cx.getImageData(0,0,w,h).data;
-  const g = new Float32Array(w*h), gamma = Math.pow(0.82, SET.bright);
-  for(let i=0;i<w*h;i++){
-    let v = (0.299*d[i*4] + 0.587*d[i*4+1] + 0.114*d[i*4+2]) / 255;
-    v = Math.pow(v, gamma); v = (v - .5) * 1.12 + .5;
-    g[i] = Math.max(0, Math.min(1, v)) * 255;
-  }
-  // dithering di Atkinson: più pulito sulle termiche
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,w,h);
+  if(prq === 'foto') cx.imageSmoothingQuality = 'high';
+  cx.drawImage(img, 0, 0, w, h);
+  const d = cx.getImageData(0,0,w,h).data, g = new Float32Array(w*h);
+  for(let i=0;i<w*h;i++) g[i] = (0.299*d[i*4] + 0.587*d[i*4+1] + 0.114*d[i*4+2]) / 255;
+  return {w, h, bits:(prq === 'foto' ? ditherFoto : ditherClassic)(g, w, h), dh};
+}
+// stampa «Classica»: dithering di Atkinson, molto contrasto (scurisce le ombre e schiarisce i chiari)
+function ditherClassic(g, w, h){
+  const gamma = Math.pow(0.82, SET.bright);
+  for(let i=0;i<w*h;i++) g[i] = Math.max(0, Math.min(1, (Math.pow(g[i], gamma) - .5) * 1.12 + .5)) * 255;
   const bits = new Uint8Array(w*h);
   const add = (x,y,e)=>{ if(x>=0 && x<w && y<h) g[y*w+x] += e };
   for(let y=0;y<h;y++) for(let x=0;x<w;x++){
@@ -4670,8 +4681,47 @@ async function makeBits(src){
     bits[i] = n === 0 ? 1 : 0;
     add(x+1,y,e); add(x+2,y,e); add(x-1,y+1,e); add(x,y+1,e); add(x+1,y+1,e); add(x,y+2,e);
   }
-  return {w, h, bits, dh};
+  return bits;
 }
+// media dei vicini (raggio r) con somme scorrevoli: costa uguale per ogni raggio
+function boxBlur(g, w, h, r){
+  const t = new Float32Array(w*h), o = new Float32Array(w*h);
+  for(let y=0;y<h;y++){ let s = 0, n = 0;
+    for(let x=0;x<=r && x<w;x++){ s += g[y*w+x]; n++ }
+    for(let x=0;x<w;x++){ t[y*w+x] = s / n; if(x+r+1 < w){ s += g[y*w+x+r+1]; n++ } if(x-r >= 0){ s -= g[y*w+x-r]; n-- } } }
+  for(let x=0;x<w;x++){ let s = 0, n = 0;
+    for(let y=0;y<=r && y<h;y++){ s += t[y*w+x]; n++ }
+    for(let y=0;y<h;y++){ o[y*w+x] = s / n; if(y+r+1 < h){ s += t[(y+r+1)*w+x]; n++ } if(y-r >= 0){ s -= t[(y-r)*w+x]; n-- } } }
+  return o;
+}
+// stampa «Foto»: 1. usa tutta la scala dal nero al bianco della pedina; 2. stacca il soggetto dallo sfondo e affila i dettagli;
+// 3. sfumature con Floyd–Steinberg a serpentina, che non perde i mezzi toni. Nero e bianco pieni restano senza puntini.
+function ditherFoto(g, w, h){
+  const N = w*h, hist = new Uint32Array(256), clamp = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  for(let i=0;i<N;i++) hist[Math.min(255, g[i]*255|0)]++;
+  const pct = q => { let s = 0; for(let k=0;k<256;k++){ s += hist[k]; if(s >= N*q) return k / 255 } return 1 };
+  const lo = Math.min(.12, pct(.01)), hi = Math.max(.8, pct(.99)), gamma = .85 * Math.pow(0.82, SET.bright - 1);
+  for(let i=0;i<N;i++) g[i] = Math.pow(clamp((g[i] - lo) / (hi - lo)), gamma);
+  const wide = boxBlur(g, w, h, 14), near = boxBlur(g, w, h, 1), t = new Float32Array(N);
+  for(let i=0;i<N;i++){ const v = g[i] + .35 * (g[i] - wide[i]) + .8 * (g[i] - near[i]); const u = clamp((v - .1) / .83); t[i] = u > .93 ? 1 : u < .04 ? 0 : u }
+  const bits = new Uint8Array(N), e0 = t.slice();
+  for(let y=0;y<h;y++){
+    const s = y & 1 ? -1 : 1;
+    for(let x = s > 0 ? 0 : w-1; x >= 0 && x < w; x += s){
+      const i = y*w+x;
+      if(t[i] <= 0){ bits[i] = 1; continue }
+      if(t[i] >= 1) continue;
+      const on = e0[i] < .5, e = e0[i] - (on ? 0 : 1), a = x+s, b = x-s; if(on) bits[i] = 1;
+      if(a >= 0 && a < w){ e0[i+s] += e*7/16; if(y+1 < h) e0[i+w+s] += e/16 }
+      if(y+1 < h){ e0[i+w] += e*5/16; if(b >= 0 && b < w) e0[i+w-s] += e*3/16 }
+    }
+  }
+  return bits;
+}
+// «Stampa lenta» (ESC 7): meno punti scaldati insieme e più pausa tra uno e l'altro. La carta scorre piano, i neri sono più
+// uniformi e i dati Bluetooth arrivano in tempo, quindi il motore non si ferma a metà. Non tutte le stampanti lo capiscono.
+const SLOW = [null, [7, 90, 60], [4, 95, 80]];
+const prInit = slow => [0x1B, 0x40].concat(SLOW[slow] ? [0x1B, 0x37, ...SLOW[slow]] : []);
 function drawBits(cv, b){
   const k = b.dh ? 2 : 1, H = b.h * k;
   cv.width = b.w; cv.height = H;
@@ -4681,10 +4731,10 @@ function drawBits(cv, b){
 }
 // "Stampa in un colpo": modalità pagina ESC/POS. La stampante riceve tutta l'immagine in memoria
 // e la stampa solo al comando finale (FF), quindi non può restare a secco di dati a metà.
-function escposPage(b){
+function escposPage(b, slow){
   const W0 = prProf().w, k = b.dh ? 2 : 1, H = b.h * k, Hp = Math.ceil(H / 24) * 24, x0 = (W0 - b.w) >> 1;
   const px = (x, y) => y < H ? b.bits[Math.floor(y / k) * b.w + x] : 0;
-  const out = [0x1B, 0x40, 0x1B, 0x4C, 0x1B, 0x57, x0 & 255, x0 >> 8, 0, 0, b.w & 255, b.w >> 8, Hp & 255, Hp >> 8, 0x1B, 0x33, 24];
+  const out = [...prInit(slow), 0x1B, 0x4C, 0x1B, 0x57, x0 & 255, x0 >> 8, 0, 0, b.w & 255, b.w >> 8, Hp & 255, Hp >> 8, 0x1B, 0x33, 24];
   for(let y0 = 0; y0 < Hp; y0 += 24){
     out.push(0x1B, 0x2A, 33, b.w & 255, b.w >> 8);
     for(let x = 0; x < b.w; x++) for(let j = 0; j < 3; j++){
@@ -4697,9 +4747,9 @@ function escposPage(b){
   out.push(0x0C, 0x1B, 0x32, 0x1B, 0x64, 0x04); // FF = stampa la pagina, poi interlinea normale e avanzamento
   return new Uint8Array(out);
 }
-const escposImg = b => SET.page ? escposPage(b) : escposRaster(b);
-function escposRaster(b){
-  const wb = b.w / 8, out = [0x1B, 0x40];
+const escposImg = (b, slow = SET.slow) => SET.page ? escposPage(b, slow) : escposRaster(b, slow);
+function escposRaster(b, slow){
+  const wb = b.w / 8, out = prInit(slow);
   out.push(0x1B, 0x61, 1); // centrata (serve quando la pedina è ridotta)
   out.push(0x1D, 0x76, 0x30, b.dh ? 2 : 0, wb & 255, wb >> 8, b.h & 255, b.h >> 8);
   for(let y=0; y<b.h; y++) for(let xb=0; xb<wb; xb++){
@@ -4833,6 +4883,29 @@ async function testPrint(){
     else bits[y*w+x] = ((x >> 4) + (y >> 4)) % 2;
   }
   try{ await printer.write(escposImg({w,h,bits})); toast('Prova inviata · ' + (printer.last || ''), 6000) }catch(e){ toast('Errore: ' + e.message, 3500) }
+}
+
+// Prova qualità: la stessa figura stampata in quattro modi, con la lettera accanto. Si sceglie la migliore nel Menu.
+const PRQ = {A:['classica', 0], B:['foto', 0], C:['foto', 1], D:['foto', 2]};
+const prqCur = () => Object.keys(PRQ).find(k => PRQ[k][0] === SET.prq && PRQ[k][1] === (SET.slow || 0)) || '';
+async function prqBits(k){
+  const W = prProf().w, H = 200, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const cx = cv.getContext('2d'), im = await prqBits.img; cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H); cx.imageSmoothingQuality = 'high';
+  if(im){ const h = im.naturalHeight, w = im.naturalWidth, sw = w * .88, sh = sw * (H - 34) / (W - 60); cx.drawImage(im, w * .06, h * .16, sw, sh, 60, 0, W - 60, H - 34) }
+  else { const g = cx.createRadialGradient(W*.5, 60, 6, W*.55, 85, 95); g.addColorStop(0, '#fff'); g.addColorStop(1, '#111'); cx.fillStyle = '#999'; cx.fillRect(60, 0, W - 60, H - 34); cx.fillStyle = g; cx.beginPath(); cx.arc(W*.55, 83, 74, 0, 7); cx.fill() }
+  const g = cx.createLinearGradient(60, 0, W, 0); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); cx.fillStyle = g; cx.fillRect(60, H - 28, W - 60, 28);
+  cx.fillStyle = '#000'; cx.font = 'bold 52px sans-serif'; cx.fillText(k, 8, 110);
+  const d = cx.getImageData(0, 0, W, H).data, a = new Float32Array(W*H); for(let i=0;i<W*H;i++) a[i] = (.299*d[i*4] + .587*d[i*4+1] + .114*d[i*4+2]) / 255;
+  return {w:W, h:H, dh:false, bits:(PRQ[k][0] === 'foto' ? ditherFoto : ditherClassic)(a, W, H)};
+}
+async function testQuality(){
+  if(testQuality.busy) return;
+  if(!printer.ch){ await connectPrinter(); if(!printer.ch) return }
+  testQuality.busy = true; toast('Stampo quattro prove: A, B, C, D', 4000);
+  const last = RECENT[0]; prqBits.img = last ? arcResolve(last).then(t => loadImg(t.print)).catch(() => null) : Promise.resolve(null);
+  try{ for(const k of Object.keys(PRQ)) await printer.write(escposImg(await prqBits(k), PRQ[k][1])); toast('Prove inviate: scegli la lettera che ti piace di più', 5000) }
+  catch(e){ toast('Errore: ' + (e.message || e), 3500) }
+  testQuality.busy = false;
 }
 
 /* ================= Schermo sempre acceso ================= */
@@ -5164,12 +5237,12 @@ async function arcImg(e){
   const bmp = await createImageBitmap(await r.blob());
   const mk = (w, gray, q) => new Promise(ok => {
     const h = Math.round(w * bmp.height / bmp.width), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    const cx = cv.getContext('2d', {willReadFrequently:gray}); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, 0, 0, w, h);
+    const cx = cv.getContext('2d', {willReadFrequently:gray}); cx.imageSmoothingQuality = 'high'; cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(bmp, 0, 0, w, h);
     if(gray){ const id = cx.getImageData(0, 0, w, h), d = id.data; for(let i=0;i<d.length;i+=4){ const v = .299*d[i] + .587*d[i+1] + .114*d[i+2]; d[i] = d[i+1] = d[i+2] = v } cx.putImageData(id, 0, 0) }
     cv.toBlob(ok, 'image/webp', q);
   });
   let g, sm;
-  try{ g = await mk(384, true, .7); sm = await mk(220, false, .75) }
+  try{ g = await mk(384, true, .9); sm = await mk(220, false, .75) }
   finally{ bmp.close && bmp.close() } // libero subito l'immagine decodificata: sono quasi mille di fila
   await imgPut(e.id + ':g', g); await imgPut(e.id + ':s', sm); e.ok = true;
 }

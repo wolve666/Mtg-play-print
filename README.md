@@ -29,7 +29,7 @@ Scarica l'ultima `MagicPlayPrint.apk` da [Releases](https://github.com/wolve666/
 
 **Stampa**
 - Stampanti termiche ESC/POS da 58 mm in Bluetooth classico. È stata provata sulla NetumScan NS1809DD.
-- Il ricollegamento è automatico. Nelle impostazioni puoi regolare luminosità, modalità di stampa (fluida, bilanciata, prudente) e dimensione della pedina.
+- Il ricollegamento è automatico. Nelle impostazioni puoi regolare luminosità, qualità (foto, classica), stampa lenta e dimensione della pedina.
 
 **Più telefoni (V2, primo pezzo)**
 - Ogni giocatore può usare il proprio telefono: uno crea la partita condivisa, gli altri si uniscono. I telefoni si collegano tra loro senza internet (Bluetooth e Wi‑Fi di Android).
@@ -74,6 +74,14 @@ Struttura:
 - **Prova privata** (`uscita: prova-privata`, con i giorni di validità): come la prova generale, l'app scade dopo N giorni e si blocca, ma l'APK resta solo tra gli allegati della compilazione, niente vetrina. Contro l'orologio portato indietro l'app ricorda l'ora più avanti che ha visto (e l'ora della compilazione) e, con internet, chiede l'ora vera.
 
 ## Registro delle modifiche
+
+### v2.3.0 (prerelease, APK di prova)
+Solo per Federico. Contiene anche tutta la 2.2.8.
+- **Qualità di stampa «Foto»** (di serie): riduzione dell'immagine più fine, tutta la scala dal nero al bianco, soggetto staccato dallo sfondo, dettagli affilati e sfumature con Floyd–Steinberg a serpentina. Neri e bianchi pieni restano senza puntini. «Classica» è la stampa di prima.
+- **Stampa lenta** (No, Media, Lenta; di serie No): comando ESC 7, scalda meno punti insieme e con più pausa, così la carta scorre piano e i dati arrivano in tempo. Da verificare sulla stampante vera: non tutte lo capiscono.
+- **Prova qualità**: stampa la stessa figura in quattro modi (A classica, B foto, C foto + media, D foto + lenta); la lettera scelta nel Menu imposta tutto.
+- Archivio offline: le pedine scaricate da ora in poi sono salvate con meno compressione. Quelle già scaricate restano come sono.
+- Stampa fatta da un altro telefono: il tempo massimo di attesa cresce con il numero di copie.
 
 ### v2.2.8 (prerelease, APK di prova)
 Solo per Federico: APK compilata come allegato, non pubblicata. Contiene anche tutta la 2.2.7.
